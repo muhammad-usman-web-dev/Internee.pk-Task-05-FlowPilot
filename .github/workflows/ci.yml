@@ -19,16 +19,13 @@ jobs:
         with:
           node-version: 20
           cache: 'npm'
-          cache-dependency-path: flowpilot/package-lock.json
+          cache-dependency-path: package-lock.json
 
       - name: Install dependencies
-        working-directory: ./flowpilot
         run: npm ci
 
       - name: Lint code
-        working-directory: ./flowpilot
         run: npm run lint
 
       - name: Build project
-        working-directory: ./flowpilot
         run: npm run build
